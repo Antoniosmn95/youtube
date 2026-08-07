@@ -35,6 +35,13 @@ if (!text) {
 }
 
 const out = args.get("out") ?? "narration.mp3";
+
+// Fall back to the voice saved by scripts/fish-clone-voice.mjs.
+let voice = args.get("voice");
+if (!voice && existsSync(".fish-voice.json")) {
+  voice = JSON.parse(await readFile(".fish-voice.json", "utf8")).id;
+}
+
 const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
 
 try {
@@ -42,7 +49,7 @@ try {
     {
       text,
       format: "mp3",
-      ...(args.get("voice") ? { reference_id: args.get("voice") } : {}),
+      ...(voice ? { reference_id: voice } : {}),
       ...(args.get("speed") ? { prosody: { speed: Number(args.get("speed")) } } : {}),
     },
     args.get("model") ?? "s2-pro",
