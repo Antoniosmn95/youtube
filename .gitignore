@@ -1,0 +1,10 @@
+# Secrets — never commit API keys
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings (may contain machine-specific config)
+.claude/settings.local.json
+
+node_modules
+.DS_Store
