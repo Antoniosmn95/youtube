@@ -1,0 +1,11 @@
+{
+  "name": "youtube-tooling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tts": "node scripts/fish-tts.mjs"
+  },
+  "dependencies": {
+    "fish-audio": "^0.1.0"
+  }
+}
